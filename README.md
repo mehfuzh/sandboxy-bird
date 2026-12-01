@@ -1,4 +1,4 @@
-# 🌉 SandBoxy Bird
+# 🎈 SandBoxy Bird
 
 A Flappy Bird clone where the bird is a cardboard box with an Amazon smile.
 

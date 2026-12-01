@@ -1,7 +1,7 @@
 {
   "name": "sandboxy-bird",
   "version": "1.0.0",
-  "description": "Flappy bird clone where the bird is a box with an Amazon smile, flapping past the Golden Gate Bridge",
+  "description": "Flappy bird clone where the bird is a box with an Amazon smile, drifting over a glowing city skyline",
   "main": "main.js",
   "scripts": {
     "start": "open index.html",

@@ -38,7 +38,7 @@ const html = `<!DOCTYPE html>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- share preview image (X / Twitter / Open Graph) -->
 <meta property="og:title" content="SandBoxy Bird">
-<meta property="og:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, flapping past the Golden Gate Bridge.">
+<meta property="og:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, drifting over a glowing city skyline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE_URL}">
 <meta property="og:image" content="${OG_IMAGE}">
@@ -47,7 +47,7 @@ const html = `<!DOCTYPE html>
 <meta property="og:image:alt" content="SandBoxy Bird — a cardboard box bird flapping through pipes">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SandBoxy Bird">
-<meta name="twitter:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, flapping past the Golden Gate Bridge.">
+<meta name="twitter:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, drifting over a glowing city skyline.">
 <meta name="twitter:image" content="${OG_IMAGE}">
 <meta name="twitter:image:alt" content="SandBoxy Bird — a cardboard box bird flapping through pipes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📦%3C/text%3E%3C/svg%3E">
@@ -58,8 +58,8 @@ ${css}
 <body>
 <div class="portal">
     <header class="portal-header">
-      <h1>🌉 SANDBOXY BIRD</h1>
-      <p>A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, flying by the Golden Gate</p>
+      <h1>🎈 SANDBOXY BIRD</h1>
+      <p>A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, drifting over a glowing city skyline</p>
     </header>
   <div class="layout">
     <aside class="panel-col">

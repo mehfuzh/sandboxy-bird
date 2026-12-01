@@ -67,45 +67,60 @@ function rr(x,y,w,h,r){
   ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
   ctx.closePath();
 }
-// ---- Golden Gate Bridge silhouette (background landmark) ----
-// Distant international-orange bridge painted between the clouds and
-// the pipes: two towers, a deck, sagging main cables and hangers. It
-// scrolls slowly (its own parallax speed) and cycles seamlessly.
-let bridgeX = 0;
-function drawBridge(){
-  bridgeX -= 0.12;
-  const y = H - GROUND_H - 2;       // deck sits at the horizon
-  const span = 560, yT = y - 150;   // tower height
-  const x0 = (bridgeX % span) - span;
-  ctx.strokeStyle = '#c0362c';
-  ctx.fillStyle = '#c0362c';
-  ctx.lineCap = 'butt';
-  for (let b = 0; b < 3; b++){
-    const bx = x0 + b * span;
-    const c1 = bx + 90, c3 = bx + 470, mid = (c1 + c3) / 2, half = (c3 - c1) / 2;
-    // towers with cross beams
-    for (const cx of [c1, c3]){
-      ctx.fillRect(cx - 6, yT, 12, y - yT);
-      ctx.fillRect(cx - 11, yT - 4, 22, 6);
-      ctx.fillRect(cx - 11, yT + 50, 22, 4);
-      ctx.fillRect(cx - 11, yT + 100, 22, 4);
-    }
-    // deck
-    ctx.fillRect(bx, y - 8, span, 8);
-    // main cables: deck -> tower -> sag -> tower -> deck
-    ctx.lineWidth = 3.5;
+// ---- Skyline + hot-air balloons (background landmark) ----
+// A catchy night skyline with lit windows scrolling at its own parallax
+// speed, plus a small fleet of brightly coloured hot-air balloons
+// drifting and bobbing between the clouds and the pipes.
+let skylineX = 0;
+let decoFrame = 0;
+const balloons = [
+  { x: 130, y:  90, r: 26, color: '#e74c3c', phase: 0.0 },
+  { x: 340, y: 150, r: 20, color: '#f1c40f', phase: 1.3 },
+  { x: 560, y:  70, r: 32, color: '#3498db', phase: 2.1 },
+  { x: 760, y: 120, r: 22, color: '#9b59b6', phase: 3.4 }
+];
+function drawSkyline(){
+  skylineX -= 0.18;
+  decoFrame++;
+  const y = H - GROUND_H - 2;
+  // balloons (slower parallax than the skyline, gentle sine bob)
+  for (const b of balloons){
+    const range = W + 120;
+    const bx = ((b.x + skylineX * 0.6) % range + range) % range - 60;
+    const by = b.y + Math.sin(decoFrame / 30 + b.phase) * 6;
+    ctx.fillStyle = b.color;
     ctx.beginPath();
-    ctx.moveTo(bx, y - 6);
-    ctx.quadraticCurveTo((bx + c1) / 2, y - 4, c1, yT);
-    ctx.quadraticCurveTo(mid, y - 28, c3, yT);
-    ctx.quadraticCurveTo((c3 + bx + span) / 2, y - 4, bx + span, y - 6);
+    ctx.moveTo(bx - b.r * 0.62, by + b.r);
+    ctx.quadraticCurveTo(bx, by - b.r * 1.15, bx + b.r * 0.62, by + b.r);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.fillRect(bx - 4, by - b.r * 0.6, 8, b.r * 1.4);
+    ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(bx - 6, by + b.r); ctx.lineTo(bx - 3, by + b.r + 4);
+    ctx.moveTo(bx + 6, by + b.r); ctx.lineTo(bx + 3, by + b.r + 4);
     ctx.stroke();
-    // vertical hangers under the sagging main span cable
-    ctx.lineWidth = 1.5;
-    for (let hx = c1 + 14; hx < c3 - 14; hx += 24){
-      const k = (hx - mid) / half;
-      const cy = yT + (y - 28 - yT) * k * k;
-      ctx.beginPath(); ctx.moveTo(hx, cy); ctx.lineTo(hx, y - 8); ctx.stroke();
+    ctx.fillStyle = '#7a5a3a';
+    ctx.fillRect(bx - 5, by + b.r + 4, 10, 8);
+  }
+  // scrolling skyline with lit windows
+  const span = 480;
+  const x0 = (skylineX % span) - span;
+  for (let s = 0; s < 3; s++){
+    const sx = x0 + s * span;
+    for (let i = 0; i < 7; i++){
+      const bwx = sx + i * 70 + (i % 2) * 14;
+      const bw = 46, bh = 40 + ((i * 53) % 90);
+      ctx.fillStyle = '#33475a';
+      ctx.fillRect(bwx, y - bh, bw, bh);
+      ctx.fillStyle = '#22303e';
+      ctx.fillRect(bwx + bw - 8, y - bh, 8, bh);
+      ctx.fillStyle = 'rgba(255, 214, 102, 0.75)';
+      for (let wy = y - bh + 10; wy < y - 10; wy += 16){
+        for (let wx = bwx + 8; wx < bwx + bw - 12; wx += 14){
+          if ((wx + wy + i) % 3 === 0) ctx.fillRect(wx, wy, 6, 8);
+        }
+      }
     }
   }
 }
@@ -277,7 +292,7 @@ function draw(){
     ctx.arc(c.x-c.s*0.45,c.y+4,c.s*0.32,0,Math.PI*2);
     ctx.fill();
   }
-  drawBridge();
+  drawSkyline();
   drawPipes(); drawGround();
   // gameplay box keeps BOX_SIZE on every non-splash screen
   if (state!=='splash') drawBox(BOX_SIZE);
