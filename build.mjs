@@ -23,33 +23,33 @@ const scripts = [
 const js = scripts.join("\n");
 
 // Public URL of the deployed game (GitHub Pages) + its share image.
-const SITE_URL = "https://mehfuzh.github.io/boxy-bird/";
+const SITE_URL = "https://mehfuzh.github.io/sandboxy-bird/";
 const OG_IMAGE = SITE_URL + "og-image.png";
 
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Boxy Bird</title>
+<title>SandBoxy Bird</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="keywords" content="boxy-bird, flappy-bird, flappy-bird-clone, ios, game, arcade-game, mobile-game, canvas, html5-canvas, javascript, web-audio, capacitor">
+<meta name="keywords" content="sandboxy-bird, flappy-bird, flappy-bird-clone, ios, game, arcade-game, mobile-game, canvas, html5-canvas, javascript, web-audio, capacitor">
 <meta name="theme-color" content="#14202a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- share preview image (X / Twitter / Open Graph) -->
-<meta property="og:title" content="Boxy Bird">
-<meta property="og:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile.">
+<meta property="og:title" content="SandBoxy Bird">
+<meta property="og:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, flapping past the Golden Gate Bridge.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE_URL}">
 <meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Boxy Bird — a cardboard box bird flapping through pipes">
+<meta property="og:image:alt" content="SandBoxy Bird — a cardboard box bird flapping through pipes">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Boxy Bird">
-<meta name="twitter:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile.">
+<meta name="twitter:title" content="SandBoxy Bird">
+<meta name="twitter:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, flapping past the Golden Gate Bridge.">
 <meta name="twitter:image" content="${OG_IMAGE}">
-<meta name="twitter:image:alt" content="Boxy Bird — a cardboard box bird flapping through pipes">
+<meta name="twitter:image:alt" content="SandBoxy Bird — a cardboard box bird flapping through pipes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📦%3C/text%3E%3C/svg%3E">
 <style>
 ${css}
@@ -57,10 +57,10 @@ ${css}
 </head>
 <body>
 <div class="portal">
-  <header class="portal-header">
-    <h1>📦 BOXY BIRD</h1>
-    <p>A Flappy Bird clone where the bird is a cardboard box with an Amazon smile</p>
-  </header>
+    <header class="portal-header">
+      <h1>🌉 SANDBOXY BIRD</h1>
+      <p>A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, flying by the Golden Gate</p>
+    </header>
   <div class="layout">
     <aside class="panel-col">
       <section class="panel" aria-label="Player stats">
@@ -106,12 +106,12 @@ ${css}
       </section>
       <section class="panel" aria-label="About the game">
         <h2>About</h2>
-        <p>Boxy Bird starts in <b>easy mode</b>: a forgiving hitbox, a generous pipe gap and low gravity make it approachable while still rewarding timing.</p>
+          <p>SandBoxy Bird starts in <b>easy mode</b>: a forgiving hitbox, a generous pipe gap and low gravity make it approachable while still rewarding timing.</p>
         <p>Plain HTML5 Canvas + Web Audio — no frameworks, no asset files. Every graphic is drawn and every sound synthesized in code.</p>
       </section>
     </aside>
   </div>
-  <footer class="portal-footer">Built with HTML5 Canvas &amp; Web Audio · <a href="https://github.com/mehfuzh/boxy-bird" rel="noopener">source on GitHub</a> · Apache-2.0</footer>
+  <footer class="portal-footer">Built with HTML5 Canvas &amp; Web Audio · <a href="https://github.com/mehfuzh/sandboxy-bird" rel="noopener">source on GitHub</a> · Apache-2.0</footer>
 </div>
 <div id="hint"></div>
 <script>

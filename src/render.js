@@ -5,6 +5,9 @@
 // 7x7 chunky block bitmaps for the title — Flappy-Bird-style fat
 // letters with 2-cell-thick strokes, no font files needed
 const PIXEL_FONT = {
+  'S': ['0111110','1100011','1100000','0111110','0000011','1100011','0111110'],
+  'A': ['0111110','1100011','1100011','1111111','1100011','1100011','1100011'],
+  'N': ['1100011','1110011','1111011','1101111','1100111','1100011','1100011'],
   'B': ['1111110','1100011','1100011','1111110','1100011','1100011','1111110'],
   'O': ['0111110','1100011','1100011','1100011','1100011','1100011','0111110'],
   'X': ['1100011','1110111','0111110','0011100','0111110','1110111','1100011'],
@@ -55,7 +58,7 @@ function drawPixelText(str, cx, top, cell){
 // shared title style: same pixel font, size, and position on
 // both the splash and start screens so branding stays consistent.
 function drawTitle(){
-  drawPixelText('BOXY BIRD', W/2, 100, 6);
+  drawPixelText('SANDBOXY BIRD', W/2, 100, 4);
 }
 function rr(x,y,w,h,r){
   ctx.beginPath();
@@ -63,6 +66,48 @@ function rr(x,y,w,h,r){
   ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
   ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
   ctx.closePath();
+}
+// ---- Golden Gate Bridge silhouette (background landmark) ----
+// Distant international-orange bridge painted between the clouds and
+// the pipes: two towers, a deck, sagging main cables and hangers. It
+// scrolls slowly (its own parallax speed) and cycles seamlessly.
+let bridgeX = 0;
+function drawBridge(){
+  bridgeX -= 0.12;
+  const y = H - GROUND_H - 2;       // deck sits at the horizon
+  const span = 560, yT = y - 150;   // tower height
+  const x0 = (bridgeX % span) - span;
+  ctx.strokeStyle = '#c0362c';
+  ctx.fillStyle = '#c0362c';
+  ctx.lineCap = 'butt';
+  for (let b = 0; b < 3; b++){
+    const bx = x0 + b * span;
+    const c1 = bx + 90, c3 = bx + 470, mid = (c1 + c3) / 2, half = (c3 - c1) / 2;
+    // towers with cross beams
+    for (const cx of [c1, c3]){
+      ctx.fillRect(cx - 6, yT, 12, y - yT);
+      ctx.fillRect(cx - 11, yT - 4, 22, 6);
+      ctx.fillRect(cx - 11, yT + 50, 22, 4);
+      ctx.fillRect(cx - 11, yT + 100, 22, 4);
+    }
+    // deck
+    ctx.fillRect(bx, y - 8, span, 8);
+    // main cables: deck -> tower -> sag -> tower -> deck
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(bx, y - 6);
+    ctx.quadraticCurveTo((bx + c1) / 2, y - 4, c1, yT);
+    ctx.quadraticCurveTo(mid, y - 28, c3, yT);
+    ctx.quadraticCurveTo((c3 + bx + span) / 2, y - 4, bx + span, y - 6);
+    ctx.stroke();
+    // vertical hangers under the sagging main span cable
+    ctx.lineWidth = 1.5;
+    for (let hx = c1 + 14; hx < c3 - 14; hx += 24){
+      const k = (hx - mid) / half;
+      const cy = yT + (y - 28 - yT) * k * k;
+      ctx.beginPath(); ctx.moveTo(hx, cy); ctx.lineTo(hx, y - 8); ctx.stroke();
+    }
+  }
 }
 function drawPipes(){
   const T = THEMES[theme];
@@ -97,7 +142,7 @@ function drawGround(){
   }
   ctx.restore();
 }
-// The Boxy Bird logo: a bold 3D cardboard box (top + side faces,
+// The SandBoxy Bird logo: a bold 3D cardboard box (top + side faces,
 // gradient-lit front, tape, big eyes and an Amazon-orange smile).
 function drawBox(size=BOX_SIZE){
   const T = THEMES[theme];
@@ -232,6 +277,7 @@ function draw(){
     ctx.arc(c.x-c.s*0.45,c.y+4,c.s*0.32,0,Math.PI*2);
     ctx.fill();
   }
+  drawBridge();
   drawPipes(); drawGround();
   // gameplay box keeps BOX_SIZE on every non-splash screen
   if (state!=='splash') drawBox(BOX_SIZE);

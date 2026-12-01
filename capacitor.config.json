@@ -1,6 +1,6 @@
 {
-  "appId": "com.mehfuzh.boxybird",
-  "appName": "Boxy Bird",
+  "appId": "com.mehfuzh.sandboxybird",
+  "appName": "SandBoxy Bird",
   "webDir": "dist",
   "ios": {
     "contentInset": "never",
