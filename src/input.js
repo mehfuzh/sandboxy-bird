@@ -7,10 +7,10 @@ function flap(){
   else if (state==='dead' && deadTimer>45) reset();
 }
 function shareScore(){
-  const text = `I scored ${score} in Boxy Bird! 📦 Can you beat me?`;
-  // link the deployed game (GitHub Pages), whose og:image is the Boxy
+  const text = `I scored ${score} in SandBoxy Bird! 🌉 Can you beat me?`;
+  // link the deployed game (GitHub Pages), whose og:image is the SandBoxy
   // Bird share image — not the GitHub repo, which would show GitHub's card.
-  const url = 'https://mehfuzh.github.io/boxy-bird/';
+  const url = 'https://mehfuzh.github.io/sandboxy-bird/';
   const href = 'https://x.com/intent/tweet?text=' +
     encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
   // Mobile browsers often block window.open() popups. Use a real anchor

@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Boxy Bird</title>
+<title>SandBoxy Bird</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<meta name="keywords" content="boxy-bird, flappy-bird, flappy-bird-clone, ios, game, arcade-game, mobile-game, canvas, html5-canvas, javascript, web-audio, capacitor">
+<meta name="keywords" content="sandboxy-bird, flappy-bird, flappy-bird-clone, ios, game, arcade-game, mobile-game, canvas, html5-canvas, javascript, web-audio, capacitor">
 <!-- share preview image (X / Twitter / Open Graph) -->
-<meta property="og:title" content="Boxy Bird">
-<meta property="og:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile.">
+<meta property="og:title" content="SandBoxy Bird">
+<meta property="og:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, flapping past the Golden Gate Bridge.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://mehfuzh.github.io/boxy-bird/">
-<meta property="og:image" content="https://mehfuzh.github.io/boxy-bird/og-image.png">
+<meta property="og:url" content="https://mehfuzh.github.io/sandboxy-bird/">
+<meta property="og:image" content="https://mehfuzh.github.io/sandboxy-bird/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Boxy Bird — a cardboard box bird flapping through pipes">
+<meta property="og:image:alt" content="SandBoxy Bird — a cardboard box bird flapping through pipes">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Boxy Bird">
-<meta name="twitter:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile.">
-<meta name="twitter:image" content="https://mehfuzh.github.io/boxy-bird/og-image.png">
-<meta name="twitter:image:alt" content="Boxy Bird — a cardboard box bird flapping through pipes">
+<meta name="twitter:title" content="SandBoxy Bird">
+<meta name="twitter:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, flapping past the Golden Gate Bridge.">
+<meta name="twitter:image" content="https://mehfuzh.github.io/sandboxy-bird/og-image.png">
+<meta name="twitter:image:alt" content="SandBoxy Bird — a cardboard box bird flapping through pipes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📦%3C/text%3E%3C/svg%3E">
 <style>
   html, body { margin:0; padding:0; min-height:100%; background:radial-gradient(circle at 50% 35%, #2b4250 0%, #14202a 75%); font-family:Arial, sans-serif; overscroll-behavior:none; }
@@ -70,10 +70,10 @@
 </head>
 <body>
 <div class="portal">
-  <header class="portal-header">
-    <h1>📦 BOXY BIRD</h1>
-    <p>A Flappy Bird clone where the bird is a cardboard box with an Amazon smile</p>
-  </header>
+    <header class="portal-header">
+      <h1>🌉 SANDBOXY BIRD</h1>
+      <p>A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, flying by the Golden Gate</p>
+    </header>
   <div class="layout">
     <aside class="panel-col">
       <section class="panel" aria-label="Player stats">
@@ -118,13 +118,13 @@
         </ul>
       </section>
       <section class="panel" aria-label="About the game">
-        <h2>About</h2>
-        <p>Boxy Bird starts in <b>easy mode</b>: a forgiving hitbox, a generous pipe gap and low gravity make it approachable while still rewarding timing.</p>
+          <h2>About</h2>
+          <p>SandBoxy Bird starts in <b>easy mode</b>: a forgiving hitbox, a generous pipe gap and low gravity make it approachable while still rewarding timing.</p>
         <p>Plain HTML5 Canvas + Web Audio — no frameworks, no asset files. Every graphic is drawn and every sound synthesized in code.</p>
       </section>
     </aside>
   </div>
-  <footer class="portal-footer">Built with HTML5 Canvas &amp; Web Audio · <a href="https://github.com/mehfuzh/boxy-bird" rel="noopener">source on GitHub</a> · Apache-2.0</footer>
+  <footer class="portal-footer">Built with HTML5 Canvas &amp; Web Audio · <a href="https://github.com/mehfuzh/sandboxy-bird" rel="noopener">source on GitHub</a> · Apache-2.0</footer>
 </div>
 <div id="hint"></div>
 <script>
@@ -460,8 +460,8 @@ function flap(){
   else if (state==='dead' && deadTimer>45) reset();
 }
 function shareScore(){
-  const text = `I scored ${score} in Boxy Bird! 📦 Can you beat me?`;
-  const url = 'https://mehfuzh.github.io/boxy-bird/';
+  const text = `I scored ${score} in SandBoxy Bird! 🌉 Can you beat me?`;
+  const url = 'https://mehfuzh.github.io/sandboxy-bird/';
   const href = 'https://x.com/intent/tweet?text=' +
     encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
   const a = document.createElement('a');
@@ -595,6 +595,9 @@ function update(){
 // 7x7 chunky block bitmaps for the title — Flappy-Bird-style fat
 // letters with 2-cell-thick strokes, no font files needed
 const PIXEL_FONT = {
+  'S': ['0111110','1100011','1100000','0111110','0000011','1100011','0111110'],
+  'A': ['0111110','1100011','1100011','1111111','1100011','1100011','1100011'],
+  'N': ['1100011','1110011','1111011','1101111','1100111','1100011','1100011'],
   'B': ['1111110','1100011','1100011','1111110','1100011','1100011','1111110'],
   'O': ['0111110','1100011','1100011','1100011','1100011','1100011','0111110'],
   'X': ['1100011','1110111','0111110','0011100','0111110','1110111','1100011'],
@@ -643,9 +646,9 @@ function drawPixelText(str, cx, top, cell){
   draw(0, cell * 0.22, g);
 }
 // shared title style on splash and start screens (same as src/render.js)
-function drawTitle(){
-  drawPixelText('BOXY BIRD', W/2, 100, 6);
-}
+  function drawTitle(){
+    drawPixelText('SANDBOXY BIRD', W/2, 100, 4);
+  }
 // confetti: small rotated rects, alpha fades with remaining lifetime
 function drawParticles(){
   ctx.save();
@@ -668,11 +671,53 @@ function rr(x,y,w,h,r){
   ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
   ctx.closePath();
 }
-function drawPipes(){
-  const T = THEMES[theme];
-  for (const p of pipes){
-    const bt=p.gapTop+PIPE_GAP;
-    ctx.fillStyle=T.pipeMain; ctx.fillRect(p.x,0,PIPE_W,p.gapTop-26);
+  // ---- Golden Gate Bridge silhouette (background landmark) ----
+  // Distant international-orange bridge painted between the clouds and
+  // the pipes: two towers, a deck, sagging main cables and hangers. It
+  // scrolls slowly (its own parallax speed) and cycles seamlessly.
+  let bridgeX = 0;
+  function drawBridge(){
+    bridgeX -= 0.12;
+    const y = H - GROUND_H - 2;       // deck sits at the horizon
+    const span = 560, yT = y - 150;   // tower height
+    const x0 = (bridgeX % span) - span;
+    ctx.strokeStyle = '#c0362c';
+    ctx.fillStyle = '#c0362c';
+    ctx.lineCap = 'butt';
+    for (let b = 0; b < 3; b++){
+      const bx = x0 + b * span;
+      const c1 = bx + 90, c3 = bx + 470, mid = (c1 + c3) / 2, half = (c3 - c1) / 2;
+      // towers with cross beams
+      for (const cx of [c1, c3]){
+        ctx.fillRect(cx - 6, yT, 12, y - yT);
+        ctx.fillRect(cx - 11, yT - 4, 22, 6);
+        ctx.fillRect(cx - 11, yT + 50, 22, 4);
+        ctx.fillRect(cx - 11, yT + 100, 22, 4);
+      }
+      // deck
+      ctx.fillRect(bx, y - 8, span, 8);
+      // main cables: deck -> tower -> sag -> tower -> deck
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(bx, y - 6);
+      ctx.quadraticCurveTo((bx + c1) / 2, y - 4, c1, yT);
+      ctx.quadraticCurveTo(mid, y - 28, c3, yT);
+      ctx.quadraticCurveTo((c3 + bx + span) / 2, y - 4, bx + span, y - 6);
+      ctx.stroke();
+      // vertical hangers under the sagging main span cable
+      ctx.lineWidth = 1.5;
+      for (let hx = c1 + 14; hx < c3 - 14; hx += 24){
+        const k = (hx - mid) / half;
+        const cy = yT + (y - 28 - yT) * k * k;
+        ctx.beginPath(); ctx.moveTo(hx, cy); ctx.lineTo(hx, y - 8); ctx.stroke();
+      }
+    }
+  }
+  function drawPipes(){
+    const T = THEMES[theme];
+    for (const p of pipes){
+      const bt=p.gapTop+PIPE_GAP;
+      ctx.fillStyle=T.pipeMain; ctx.fillRect(p.x,0,PIPE_W,p.gapTop-26);
     ctx.fillStyle=T.pipeHi; ctx.fillRect(p.x+6,0,10,p.gapTop-26);
     ctx.fillStyle=T.pipeMain; ctx.fillRect(p.x-5,p.gapTop-26,PIPE_W+10,26);
     ctx.strokeStyle=T.pipeBorder; ctx.lineWidth=2;
@@ -699,7 +744,7 @@ function drawGround(){
   }
   ctx.restore();
 }
-// The Boxy Bird logo: a bold 3D cardboard box (top + side faces,
+  // The SandBoxy Bird logo: a bold 3D cardboard box (top + side faces,
 // gradient-lit front, tape, big eyes and an Amazon-orange smile).
 function drawBox(size=BOX_SIZE){
   const T = THEMES[theme];
@@ -818,8 +863,9 @@ function draw(){
     ctx.arc(c.x-c.s*0.45,c.y+4,c.s*0.32,0,Math.PI*2);
     ctx.fill();
   }
-  drawPipes(); drawGround();
-  if (state!=='splash') drawBox(BOX_SIZE);
+    drawBridge();
+    drawPipes(); drawGround();
+    if (state!=='splash') drawBox(BOX_SIZE);
   drawParticles();
 
   ctx.textAlign='center';

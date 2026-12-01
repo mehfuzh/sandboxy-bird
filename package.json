@@ -1,7 +1,7 @@
 {
-  "name": "boxy-bird",
+  "name": "sandboxy-bird",
   "version": "1.0.0",
-  "description": "Flappy bird clone where the bird is a box with an Amazon smile",
+  "description": "Flappy bird clone where the bird is a box with an Amazon smile, flapping past the Golden Gate Bridge",
   "main": "main.js",
   "scripts": {
     "start": "open index.html",
@@ -12,7 +12,7 @@
     "ios:open": "npm run ios:sync && npx cap open ios",
     "test": "node --test"
   },
-  "keywords": ["boxy-bird", "flappy-bird", "flappy-bird-clone", "ios", "game", "arcade-game", "mobile-game", "canvas", "html5-canvas", "javascript", "web-audio", "capacitor"],
+  "keywords": ["sandboxy-bird", "flappy-bird", "flappy-bird-clone", "ios", "game", "arcade-game", "mobile-game", "canvas", "html5-canvas", "javascript", "web-audio", "capacitor"],
   "author": "mehfuzh",
   "license": "Apache-2.0",
   "type": "commonjs",

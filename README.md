@@ -1,11 +1,11 @@
-# 📦 Boxy Bird
+# 🌉 SandBoxy Bird
 
 A Flappy Bird clone where the bird is a cardboard box with an Amazon smile.
 
 Built with plain HTML5 Canvas and the Web Audio API — no frameworks, no dependencies, no asset files. All graphics are drawn procedurally and all sounds are generated in code.
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="Boxy Bird web portal — the game canvas with player stats, theme picker and how-to-play panels" width="900">
+  <img src="assets/screenshot.png" alt="SandBoxy Bird web portal — the game canvas with player stats, theme picker and how-to-play panels" width="900">
 </p>
 
 ## 🎮 How to Play
@@ -125,11 +125,11 @@ npm run build   # → dist/index.html + dist/og-image.png
 npm test        # node --test (test/*.test.mjs)
 ```
 
-The `dist/` folder is what gets deployed to GitHub Pages (`https://mehfuzh.github.io/boxy-bird/`). Tests run with Node's built-in test runner (`npm test`, no test dependencies): `test/safe-storage.test.mjs` covers storage fallbacks, and `test/rules.test.mjs` loads the real source files in a `vm` to cover floor/pipe collisions, the forgiving hitbox, score-on-pass, milestones at 10/25/50, PRO mode at 25, and pipe spawn bounds.
+The `dist/` folder is what gets deployed to GitHub Pages (`https://mehfuzh.github.io/sandboxy-bird/`). Tests run with Node's built-in test runner (`npm test`, no test dependencies): `test/safe-storage.test.mjs` covers storage fallbacks, and `test/rules.test.mjs` loads the real source files in a `vm` to cover floor/pipe collisions, the forgiving hitbox, score-on-pass, milestones at 10/25/50, PRO mode at 25, and pipe spawn bounds.
 
 ## 📱 iOS App (Capacitor)
 
-The game ships as a native iOS app via [Capacitor](https://capacitorjs.com) — the built `dist/index.html` runs in a WKWebView shell (`ios/` Xcode project, app id `com.mehfuzh.boxybird`).
+The game ships as a native iOS app via [Capacitor](https://capacitorjs.com) — the built `dist/index.html` runs in a WKWebView shell (`ios/` Xcode project, app id `com.mehfuzh.sandboxybird`).
 
 ```sh
 npm install                 # Capacitor CLI + iOS platform (dev deps)
