@@ -1,0 +1,4 @@
+## git issues
+Fix: Add a unit test for the tick function.
+Fix: Update the speed variable to 5.
+Fix: Ensure the code is readable and follows best practices.

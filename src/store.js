@@ -11,4 +11,9 @@ const Store = {
     return isThemeName(t, Object.keys(THEMES)) ? t : seasonalThemeName(new Date());
   },
   set theme(v){ SafeStorage.set('boxyTheme', v); },
+  get mode(){
+    const m = SafeStorage.get('boxyMode');
+    return MODES[m] ? m : 'easy';
+  },
+  set mode(v){ if (MODES[v]) SafeStorage.set('boxyMode', v); },
 };

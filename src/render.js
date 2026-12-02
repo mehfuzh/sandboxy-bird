@@ -345,9 +345,10 @@ function draw(){
     ctx.ellipse(W/2,338,46+lift*0.9,9+lift*0.15,0,0,Math.PI*2);
     ctx.fill();
     ctx.save(); ctx.translate(W/2-BOX_X, 0); drawBox(84); ctx.restore();
-    drawMenuButton(NEWGAME_BTN, 'NEW GAME');
-    drawMenuButton(THEME_BTN, 'THEME: ' + theme.toUpperCase());
-    drawMenuButton(SOUND_BTN, 'SOUND: ' + (Sfx.isEnabled() ? 'ON' : 'OFF'));
+      drawMenuButton(NEWGAME_BTN, 'NEW GAME');
+      drawMenuButton(THEME_BTN, 'THEME: ' + theme.toUpperCase());
+      drawMenuButton(SOUND_BTN, 'SOUND: ' + (Sfx.isEnabled() ? 'ON' : 'OFF'));
+      draw3DButton(DIFFICULTY_BTN, 'DIFFICULTY: ' + (MODES[difficulty] ? MODES[difficulty].label : 'EASY'), false, 17);
     ctx.restore();
     // tiny credit, top-right corner of the sky
     ctx.font='10px Arial, sans-serif';

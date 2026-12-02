@@ -8,7 +8,23 @@
   if (!statScore) return; // no portal chrome (bare canvas)
   const statBest = $('statBest'), statPro = $('statPro'), statMode = $('statMode'),
         statusLabel = $('statusLabel');
-  const themeList = $('themeList'), soundBtn = $('soundToggle'), playBtn = $('playBtn');
+    const themeList = $('themeList'), soundBtn = $('soundToggle'), playBtn = $('playBtn');
+    const modeList = $('modeList');
+
+    // difficulty picker: one button per MODES entry (constants.js)
+    const modeBtns = {};
+    if (modeList){
+      for (const name of Object.keys(MODES)){
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'theme-option';
+        b.dataset.mode = name;
+        b.appendChild(document.createTextNode(MODES[name].label));
+        b.addEventListener('click', () => { setDifficulty(name); paint(); });
+        modeList.appendChild(b);
+        modeBtns[name] = b;
+      }
+    }
 
   const themeBtns = {};
   if (themeList){
@@ -41,17 +57,18 @@
     return 'READY';
   }
 
-  let lastKey = '';
-  function paint(){
-    const key = [score, best, theme, proMode, state, paused, Sfx.isEnabled()].join('|');
+    let lastKey = '';
+    function paint(){
+      const key = [score, best, theme, difficulty, proMode, state, paused, Sfx.isEnabled()].join('|');
     if (key === lastKey) return; // only touch the DOM when something changed
     lastKey = key;
     statScore.textContent = score;
     if (statBest) statBest.textContent = best;
     if (statPro) statPro.classList.toggle('on', proMode);
-    if (statMode) statMode.textContent = proMode ? 'PRO' : 'EASY';
-    if (statusLabel) statusLabel.textContent = statusText();
-    for (const name in themeBtns) themeBtns[name].classList.toggle('active', name === theme);
+      if (statMode) statMode.textContent = proMode ? 'PRO' : (MODES[difficulty] ? MODES[difficulty].label : 'EASY');
+      if (statusLabel) statusLabel.textContent = statusText();
+      for (const name in themeBtns) themeBtns[name].classList.toggle('active', name === theme);
+      for (const name in modeBtns) modeBtns[name].classList.toggle('active', name === difficulty);
     if (soundBtn) soundBtn.textContent = 'SOUND: ' + (Sfx.isEnabled() ? 'ON' : 'OFF');
     if (playBtn) playBtn.textContent = state === 'play' ? (paused ? 'RESUME' : 'FLAP') : 'PLAY NOW';
   }

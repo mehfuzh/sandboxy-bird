@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, drifting over a glowing city skyline.">
 <meta name="twitter:image" content="https://mehfuzh.github.io/sandboxy-bird/og-image.png">
 <meta name="twitter:image:alt" content="SandBoxy Bird — a cardboard box bird flapping through pipes">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23dff3f7%22/%3E%3Crect y=%2270%22 width=%22100%22 height=%2230%22 fill=%22%234a7fa5%22/%3E%3Cpath d=%22M0 62 Q14 60 25 24 Q50 56 75 24 Q86 60 100 62%22 fill=%22none%22 stroke=%22%23e04a1a%22 stroke-width=%224%22/%3E%3Cg stroke=%22%23e04a1a%22 stroke-width=%221.5%22%3E%3Cline x1=%2215%22 y1=%2253%22 x2=%2215%22 y2=%2262%22/%3E%3Cline x1=%2235%22 y1=%2246%22 x2=%2235%22 y2=%2262%22/%3E%3Cline x1=%2245%22 y1=%2251%22 x2=%2245%22 y2=%2262%22/%3E%3Cline x1=%2255%22 y1=%2251%22 x2=%2255%22 y2=%2262%22/%3E%3Cline x1=%2265%22 y1=%2246%22 x2=%2265%22 y2=%2262%22/%3E%3Cline x1=%2285%22 y1=%2253%22 x2=%2285%22 y2=%2262%22/%3E%3C/g%3E%3Crect x=%2222%22 y=%2220%22 width=%226%22 height=%2248%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2272%22 y=%2220%22 width=%226%22 height=%2248%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2219%22 y=%2227%22 width=%2212%22 height=%223%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2269%22 y=%2227%22 width=%2212%22 height=%223%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2219%22 y=%2244%22 width=%2212%22 height=%223%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2269%22 y=%2244%22 width=%2212%22 height=%223%22 fill=%22%23e04a1a%22/%3E%3Crect y=%2262%22 width=%22100%22 height=%225%22 fill=%22%23e04a1a%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23dff3f7%22/%3E%3Crect x=%2215%22 y=%2215%22 width=%2270%22 height=%2270%22 fill=%22%23FF9900%22 stroke=%22%23c87800%22 stroke-width=%222%22/%3E%3Crect x=%2241%22 y=%2215%22 width=%2218%22 height=%2270%22 fill=%22%23ffffff%22 opacity=%220.75%22/%3E%3Cpath d=%22M29 56 Q50 82 71 56%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M71 56 L64 50 M71 56 L66 60%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2264%22 cy=%2238%22 r=%225%22 fill=%22%23131921%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/icon-only.png">
 <link rel="stylesheet" href="src/style.css">
 </head>
@@ -45,9 +45,11 @@
         <div class="status-row"><span>STATUS</span><span id="statusLabel">READY</span></div>
         <button type="button" id="playBtn" class="portal-btn">PLAY NOW</button>
       </section>
-      <section class="panel" aria-label="Settings">
-        <h2>Theme</h2>
-        <div id="themeList"></div>
+        <section class="panel" aria-label="Settings">
+          <h2>Difficulty</h2>
+          <div id="modeList" class="mode-list"></div>
+          <h2>Theme</h2>
+          <div id="themeList"></div>
         <button type="button" id="soundToggle" class="portal-btn secondary">SOUND: ON</button>
       </section>
     </aside>
@@ -77,7 +79,7 @@
       </section>
       <section class="panel" aria-label="About the game">
         <h2>About</h2>
-          <p>SandBoxy Bird starts in <b>easy mode</b>: a forgiving hitbox, a generous pipe gap and low gravity make it approachable while still rewarding timing.</p>
+          <p>SandBoxy Bird defaults to <b>easy mode</b> — a forgiving hitbox, generous pipe gap and low gravity. Switch to <b>Medium</b> or <b>Hard</b> from the Difficulty panel for tighter gaps, faster pipes and heavier gravity.</p>
         <p>Plain HTML5 Canvas + Web Audio — no frameworks, no asset files. Every graphic is drawn and every sound synthesized in code.</p>
       </section>
     </aside>

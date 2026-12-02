@@ -44,9 +44,10 @@ function initInput(){
     // splash screen buttons (drawn shifted by SPLASH_DY — see render.js)
     if (state==='splash'){
       const by = sy - SPLASH_DY;
-      if (inBtn(NEWGAME_BTN, sx, by)) { state='start'; Sfx.flap(); return; }
-      if (inBtn(THEME_BTN, sx, by)) { cycleTheme(); Sfx.flap(); return; }
-      if (inBtn(SOUND_BTN, sx, by)) { Sfx.setEnabled(!Sfx.isEnabled()); return; }
+        if (inBtn(NEWGAME_BTN, sx, by)) { state='start'; Sfx.flap(); return; }
+        if (inBtn(THEME_BTN, sx, by)) { cycleTheme(); Sfx.flap(); return; }
+        if (inBtn(SOUND_BTN, sx, by)) { Sfx.setEnabled(!Sfx.isEnabled()); return; }
+        if (inBtn(DIFFICULTY_BTN, sx, by)) { cycleDifficulty(); return; }
       return;
     }
     // share button hit area (game over only)
@@ -63,8 +64,8 @@ function initInput(){
     const r = canvas.getBoundingClientRect();
     const sx = (e.clientX - r.left) * (W / r.width);
     const sy = (e.clientY - r.top) * (H / r.height);
-    const overBtn = inShareBtn(sx, sy) ||
-      (state==='splash' && (inBtn(NEWGAME_BTN, sx, sy-SPLASH_DY) || inBtn(THEME_BTN, sx, sy-SPLASH_DY) || inBtn(SOUND_BTN, sx, sy-SPLASH_DY)));
+      const overBtn = inShareBtn(sx, sy) ||
+        (state==='splash' && (inBtn(NEWGAME_BTN, sx, sy-SPLASH_DY) || inBtn(THEME_BTN, sx, sy-SPLASH_DY) || inBtn(SOUND_BTN, sx, sy-SPLASH_DY) || inBtn(DIFFICULTY_BTN, sx, sy-SPLASH_DY)));
     canvas.style.cursor = overBtn ? 'pointer' : 'default';
   });
   canvas.addEventListener('pointerleave', () => { canvas.style.cursor = 'default'; });

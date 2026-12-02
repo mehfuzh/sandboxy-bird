@@ -4,6 +4,8 @@ const Sfx = window.BoxySound;
 let state, box, pipes, score, frames, groundX, clouds, deadTimer, flash, particles = [];
 let best = Store.best;
 let theme = Store.theme;
+let difficulty = Store.mode; // 'easy' | 'medium' | 'hard' (constants.js MODES)
+setMode(difficulty);
 let proMode = false;
 let paused = false; // auto-pause on tab/window focus loss (issue #28)
 
@@ -41,6 +43,23 @@ function updateParticles(){
   for (let i=particles.length-1; i>=0; i--){
     if (particles[i].life<=0){ PARTICLE_POOL.push(particles[i]); particles.splice(i,1); }
   }
+}
+
+// switch difficulty; applies the MODES tuning constants and persists it.
+// Mid-run switches are allowed (next frame uses the new values).
+function setDifficulty(m){
+  if (!MODES[m]) return;
+  difficulty = m;
+  setMode(m);
+  Store.mode = m;
+}
+
+// cycle difficulty from the splash-screen button: easy → medium → hard → easy
+function cycleDifficulty(){
+  const names = Object.keys(MODES);
+  difficulty = names[(names.indexOf(difficulty) + 1) % names.length];
+  setMode(difficulty);
+  Store.mode = difficulty;
 }
 
 // cycle through every palette in THEMES (issue #32) — adding a theme
