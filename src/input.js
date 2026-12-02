@@ -53,8 +53,13 @@ function initInput(){
     if (inShareBtn(sx, sy)) { shareScore(); return; }
     flap();
   });
-  // hand cursor when hovering buttons
-  canvas.addEventListener('pointermove', e => {
+    // mouse scroll wheel flaps too (any direction) — same behaviour as a click
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      flap();
+    }, { passive: false });
+    // hand cursor when hovering buttons
+    canvas.addEventListener('pointermove', e => {
     const r = canvas.getBoundingClientRect();
     const sx = (e.clientX - r.left) * (W / r.width);
     const sy = (e.clientY - r.top) * (H / r.height);

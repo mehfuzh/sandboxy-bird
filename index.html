@@ -96,13 +96,13 @@
     </aside>
     <main class="stage-col">
       <canvas id="game" width="480" height="640"></canvas>
-      <div class="stage-hint">Click / tap or press Space to flap · Escape returns to the menu</div>
+      <div class="stage-hint">Click / tap / scroll <kbd>Wheel</kbd> or press <kbd>Space</kbd> to flap · Escape returns to the menu</div>
     </main>
     <aside class="panel-col">
       <section class="panel" aria-label="How to play">
         <h2>How to Play</h2>
         <ul class="howto">
-          <li><b>Flap</b> — click, tap, or press <kbd>Space</kbd> / <kbd>↑</kbd> / <kbd>W</kbd></li>
+          <li><b>Flap</b> — click, tap, scroll <kbd>Wheel</kbd>, or press <kbd>Space</kbd> / <kbd>↑</kbd> / <kbd>W</kbd></li>
           <li><b>Score</b> — deliver the box through each pipe gap: +1 point</li>
           <li><b>Crash</b> — touching a pipe or the ground ends the run</li>
           <li><b>Replay</b> — after game over, click or press <kbd>Space</kbd></li>
@@ -241,17 +241,17 @@ function seasonalThemeName(date, timeZone){
     if (m >= 10 || m <= 1) return 'summer';
     if (m <= 4) return 'fall';
     if (m <= 7) return 'winter';
-    return 'default';
+    return 'original';
   }
   if (m >= 10 || m <= 1) return 'winter';
-  if (m <= 4) return 'default';
+  if (m <= 4) return 'original';
   if (m <= 7) return 'summer';
   return 'fall';
 }
 
 // ---- Theme palettes ----
 const THEMES = {
-  default: {
+  original: {
     skyTop:'#4ec0ca', skyBot:'#9adfe4',
     cloud:'rgba(255,255,255,0.85)',
     pipeMain:'#73BF2E', pipeHi:'#96D955', pipeBorder:'#2e5b0e',
@@ -509,6 +509,11 @@ canvas.addEventListener('pointermove', e => {
     (state==='splash' && (inBtn(NEWGAME_BTN, sx, sy-SPLASH_DY) || inBtn(THEME_BTN, sx, sy-SPLASH_DY) || inBtn(SOUND_BTN, sx, sy-SPLASH_DY)));
   canvas.style.cursor = overBtn ? 'pointer' : 'default';
 });
+canvas.addEventListener('wheel', e => {
+  // mouse scroll wheel flaps too (any direction) — same behaviour as a click
+  e.preventDefault();
+  flap();
+}, { passive: false });
 canvas.addEventListener('pointerleave', () => { canvas.style.cursor = 'default'; });
 window.addEventListener('keydown', e => {
   if (e.code==='Escape'){
@@ -947,7 +952,7 @@ function draw(){
     ctx.strokeText('Deliver the box through the pipes!', W/2, 185);
     ctx.fillText('Deliver the box through the pipes!', W/2, 185);
     ctx.restore();
-    if (hint) hint.textContent='Click, tap or press Space to flap';
+    if (hint) hint.textContent='Click, tap, scroll the wheel or press Space to flap';
   } else if (state==='dead'){
     ctx.fillStyle=T.overlay; ctx.fillRect(0,0,W,H);
     // center the card + share button vertically on screen
@@ -967,8 +972,8 @@ function draw(){
     }
     if (deadTimer>45){
       ctx.font='16px sans-serif'; ctx.fillStyle=T.replayText;
-      ctx.fillText('Click or press Space to play again', W/2, py+172);
-      if (hint) hint.textContent='Click or press Space to play again';
+      ctx.fillText('Click, scroll or press Space to play again', W/2, py+172);
+      if (hint) hint.textContent='Click, scroll or press Space to play again';
     } else if (hint) hint.textContent='';
     drawShareButton();
     ctx.restore();
@@ -997,8 +1002,8 @@ function draw(){
       ctx.fillStyle='rgba(255,255,255,0.7)'; ctx.fillText('PAUSED', W/2, py+50);
       ctx.fillStyle=T.cardText; ctx.fillText('PAUSED', W/2, py+48);
       ctx.font='16px sans-serif'; ctx.fillStyle=T.replayText;
-      ctx.fillText('Click or press Space to resume', W/2, py+84);
-      if (hint) hint.textContent='Paused — click or press Space to resume';
+      ctx.fillText('Click, scroll or press Space to resume', W/2, py+84);
+      if (hint) hint.textContent='Paused — click, scroll or press Space to resume';
     }
   }
   if (flash>0){ ctx.fillStyle='rgba(255,255,255,'+flash+')'; ctx.fillRect(0,0,W,H); }

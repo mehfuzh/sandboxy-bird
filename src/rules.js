@@ -83,10 +83,10 @@ function seasonalThemeName(date, timeZone){
     if (m >= 10 || m <= 1) return 'summer';
     if (m <= 4) return 'fall';
     if (m <= 7) return 'winter';
-    return 'default';
+    return 'original';
   }
   if (m >= 10 || m <= 1) return 'winter';
-  if (m <= 4) return 'default';
+  if (m <= 4) return 'original';
   if (m <= 7) return 'summer';
   return 'fall';
 }

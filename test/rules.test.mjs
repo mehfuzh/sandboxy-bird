@@ -270,32 +270,32 @@ test('spawnPipe always lands inside the bounds', () => {
 
 test('nextThemeName cycles through the list and wraps around', () => {
   const q = loadRules();
-  const names = "['default','halloween','winter']";
-  assert.equal(q(`nextThemeName('default', ${names})`), 'halloween');
+  const names = "['original','halloween','winter']";
+  assert.equal(q(`nextThemeName('original', ${names})`), 'halloween');
   assert.equal(q(`nextThemeName('halloween', ${names})`), 'winter');
-  assert.equal(q(`nextThemeName('winter', ${names})`), 'default');
+  assert.equal(q(`nextThemeName('winter', ${names})`), 'original');
 });
 
 test('nextThemeName falls back to the first theme for unknown names', () => {
   const q = loadRules();
-  assert.equal(q(`nextThemeName('bogus', ['default','halloween','winter'])`), 'default');
+  assert.equal(q(`nextThemeName('bogus', ['original','halloween','winter'])`), 'original');
 });
 
 test('isThemeName accepts known names and rejects everything else', () => {
   const q = loadRules();
-  const names = "['default','halloween','winter']";
-  for (const n of ['default', 'halloween', 'winter'])
+  const names = "['original','halloween','winter']";
+  for (const n of ['original', 'halloween', 'winter'])
     assert.equal(q(`isThemeName('${n}', ${names})`), true);
   for (const n of ['bogus', 'DEFAULT', ''])
     assert.equal(q(`isThemeName('${n}', ${names})`), false);
 });
 
-test('THEMES contains default, summer, fall, halloween and winter, all with the same keys', () => {
+test('THEMES contains original, summer, fall, halloween and winter, all with the same keys', () => {
   const sim = loadSim();
   // JSON round-trip: vm-realm arrays fail deepStrictEqual against host arrays
   const names = JSON.parse(sim.run('JSON.stringify(Object.keys(THEMES))'));
-  assert.deepEqual(names, ['default', 'summer', 'fall', 'halloween', 'winter']);
-  const keys = JSON.parse(sim.run('JSON.stringify(Object.keys(THEMES.default).sort())'));
+  assert.deepEqual(names, ['original', 'summer', 'fall', 'halloween', 'winter']);
+  const keys = JSON.parse(sim.run('JSON.stringify(Object.keys(THEMES.original).sort())'));
   for (const n of names.slice(1))
     assert.deepEqual(JSON.parse(sim.run(`JSON.stringify(Object.keys(THEMES['${n}']).sort())`)), keys,
       `${n} palette covers every themed element`);
@@ -305,9 +305,9 @@ test('cycleTheme walks every theme in order, wraps, and persists each choice', (
   const sim = loadSim();
   // fixed start, independent of today's season: seed BOTH the stored
   // value and the live variable (boot already picked the seasonal theme)
-  sim.run(`Store.theme = 'default'; theme = 'default';`);
-  assert.equal(sim.run('theme'), 'default');
-  for (const expected of ['summer', 'fall', 'halloween', 'winter', 'default']) {
+  sim.run(`Store.theme = 'original'; theme = 'original';`);
+  assert.equal(sim.run('theme'), 'original');
+  for (const expected of ['summer', 'fall', 'halloween', 'winter', 'original']) {
     sim.run('cycleTheme()');
     assert.equal(sim.run('theme'), expected);
     assert.equal(sim.run('Store.theme'), expected); // persisted (memory fallback)
@@ -331,7 +331,7 @@ test('seasonalThemeName maps the local month to a season palette', () => {
   // zone so the mapping doesn't depend on the machine's hemisphere.
   const seasonAt = month => q(`seasonalThemeName(new Date(2026, ${month}, 15), 'America/New_York')`);
   for (const m of [10, 11, 0, 1]) assert.equal(seasonAt(m), 'winter');
-  for (const m of [2, 3, 4]) assert.equal(seasonAt(m), 'default');
+  for (const m of [2, 3, 4]) assert.equal(seasonAt(m), 'original');
   for (const m of [5, 6, 7]) assert.equal(seasonAt(m), 'summer');
   for (const m of [8, 9]) assert.equal(seasonAt(m), 'fall');
   // late November boots winter in the northern hemisphere
@@ -355,7 +355,7 @@ test('southern hemisphere: seasons shift six months — summer in South America 
   for (const tz of ['America/Sao_Paulo', 'America/Argentina/Buenos_Aires', 'Australia/Sydney']) {
     for (const m of [10, 11, 0, 1]) assert.equal(southAt(m, tz), 'summer', `${tz} month ${m}`);
     for (const m of [5, 6, 7]) assert.equal(southAt(m, tz), 'winter', `${tz} month ${m}`);
-    for (const m of [8, 9]) assert.equal(southAt(m, tz), 'default', `${tz} month ${m}`); // spring
+    for (const m of [8, 9]) assert.equal(southAt(m, tz), 'original', `${tz} month ${m}`); // spring
     for (const m of [2, 3, 4]) assert.equal(southAt(m, tz), 'fall', `${tz} month ${m}`);
   }
   // the reported case: late November in South America boots summer

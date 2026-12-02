@@ -365,7 +365,7 @@ function draw(){
     ctx.strokeText('Deliver the box through the pipes!', W/2, 185);
     ctx.fillText('Deliver the box through the pipes!', W/2, 185);
     ctx.restore();
-    if (hint) hint.textContent='Click, tap or press Space to flap';
+    if (hint) hint.textContent='Click, tap, scroll the wheel or press Space to flap';
   } else if (state==='dead'){
     ctx.fillStyle=T.overlay; ctx.fillRect(0,0,W,H);
     // center the card + share button in the safe area (below the island)
@@ -385,8 +385,8 @@ function draw(){
     }
     if (deadTimer>45){
       ctx.font='16px sans-serif'; ctx.fillStyle=T.replayText;
-      ctx.fillText('Click or press Space to play again', W/2, py+172);
-      if (hint) hint.textContent='Click or press Space to play again';
+      ctx.fillText('Click, scroll or press Space to play again', W/2, py+172);
+      if (hint) hint.textContent='Click, scroll or press Space to play again';
     } else if (hint) hint.textContent='';
     drawShareButton();
     ctx.restore();
@@ -416,8 +416,8 @@ function draw(){
       ctx.fillStyle='rgba(255,255,255,0.7)'; ctx.fillText('PAUSED', W/2, py+50);
       ctx.fillStyle=T.cardText; ctx.fillText('PAUSED', W/2, py+48);
       ctx.font='16px sans-serif'; ctx.fillStyle=T.replayText;
-      ctx.fillText('Click or press Space to resume', W/2, py+84);
-      if (hint) hint.textContent='Paused — click or press Space to resume';
+      ctx.fillText('Click, scroll or press Space to resume', W/2, py+84);
+      if (hint) hint.textContent='Paused — click, scroll or press Space to resume';
     }
   }
   if (flash>0){ ctx.fillStyle='rgba(255,255,255,'+flash+')'; ctx.fillRect(0,0,W,H); }

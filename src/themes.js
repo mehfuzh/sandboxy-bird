@@ -4,9 +4,9 @@
 // automatically joins the THEME button cycle (issue #32). With no stored
 // choice the game picks the palette for the player's current season, from
 // their local timezone and hemisphere (seasonalThemeName in rules.js):
-// default = spring, plus summer, fall, winter; halloween is a manual pick.
+// original = spring, plus summer, fall, winter; halloween is a manual pick.
 const THEMES = {
-  default: {
+  original: {
     skyTop:'#4ec0ca', skyBot:'#9adfe4',
     cloud:'rgba(255,255,255,0.85)',
     pipeMain:'#73BF2E', pipeHi:'#96D955', pipeBorder:'#2e5b0e',

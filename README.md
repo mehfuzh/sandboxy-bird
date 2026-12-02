@@ -12,7 +12,7 @@ Built using [Docent](https://smartloop.ai) — an all-in-one coding agent that c
 
 ## 🎮 How to Play
 
-- **Flap:** click, tap, or press `Space` / `↑` / `W`
+- **Flap:** click, tap, scroll the mouse wheel, or press `Space` / `↑` / `W`
 - **Game over → replay:** click or press `Space` after a short delay
 - **Back to splash:** press `Escape`
 - **Auto-pause:** switching tabs or apps mid-run pauses the game; click or press `Space` to resume (the resume input doesn't flap)
@@ -44,7 +44,7 @@ Five full colour palettes live in `THEMES` (`src/themes.js`); every drawn elemen
 
 | Theme       | Look                                                          | Season (north) | Season (south) |
 |-------------|---------------------------------------------------------------|----------------|----------------|
-| `default`   | Classic teal sky, green pipes, sandy ground                   | Mar–May (spring) | Sep–Oct (spring) |
+| `original`  | Classic teal sky, green pipes, sandy ground                   | Mar–May (spring) | Sep–Oct (spring) |
 | `summer`    | Bright blue sky into a golden horizon, amber pipes, sunny sand | Jun–Aug        | Nov–Feb        |
 | `fall`      | Warm amber sky, rust-brown pipes, autumn-leaf ground          | Sep–Oct        | Mar–May        |
 | `halloween` | Deep purple night sky, orange pipes, dark violet ground       | manual pick    | manual pick    |
@@ -60,7 +60,7 @@ All preferences go through `SafeStorage` (`src/storage.js`): a `localStorage` wr
 |-------------|-------------------------------------------|
 | `boxyBest`  | Best score                                |
 | `boxySound` | Sound on/off (`on` / `off`)               |
-| `boxyTheme` | Selected theme (`default` / `summer` / `fall` / `halloween` / `winter`, validated on load; unset → current season) |
+| `boxyTheme` | Selected theme (`original` / `summer` / `fall` / `halloween` / `winter`, validated on load; unset → current season) |
 
 ## 🔊 Sound
 
@@ -88,7 +88,7 @@ The sound on/off preference is stored under `boxySound` (see Persistence above).
 │   ├── store.js          # Store — persisted best score + theme via SafeStorage
 │   ├── world.js          # World state, physics, pipes, confetti particles, theme toggle
 │   ├── collision.js      # Hit detection + death (forgiving hitbox)
-│   ├── themes.js         # Theme palettes (default / summer / fall / halloween / winter), pure data
+│   ├── themes.js         # Theme palettes (original / summer / fall / halloween / winter), pure data
 │   ├── render.js         # All procedural drawing (uses THEMES from themes.js)
 │   ├── input.js          # Input: flap, splash buttons, share, keyboard
 │   ├── main.js           # Entry point: canvas setup + fixed-timestep loop / boot
