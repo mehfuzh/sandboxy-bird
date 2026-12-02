@@ -1,4 +1,4 @@
-# 🎈 SandBoxy Bird
+# 📦 SandBoxy Bird
 
 A Flappy Bird clone where the bird is a cardboard box with an Amazon smile.
 
@@ -13,7 +13,7 @@ Built using [Docent](https://smartloop.ai) — an all-in-one coding agent that c
 ## 🎮 How to Play
 
 - **Flap:** click, tap, scroll the mouse wheel, or press `Space` / `↑` / `W`
-- **Game over → replay:** click or press `Space` after a short delay
+- **Game over → replay:** press `Space` to play again (a click or scroll also works, after a short delay)
 - **Back to splash:** press `Escape`
 - **Auto-pause:** switching tabs or apps mid-run pauses the game; click or press `Space` to resume (the resume input doesn't flap)
 - **Toggle sound:** use the SOUND button on the splash screen (persisted in `localStorage`)

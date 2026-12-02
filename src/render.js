@@ -385,8 +385,8 @@ function draw(){
     }
     if (deadTimer>45){
       ctx.font='16px sans-serif'; ctx.fillStyle=T.replayText;
-      ctx.fillText('Click, scroll or press Space to play again', W/2, py+172);
-      if (hint) hint.textContent='Click, scroll or press Space to play again';
+      ctx.fillText('Press Space to play again', W/2, py+172);
+      if (hint) hint.textContent='Press Space to play again (or click / scroll)';
     } else if (hint) hint.textContent='';
     drawShareButton();
     ctx.restore();
