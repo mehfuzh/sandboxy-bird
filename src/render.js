@@ -383,11 +383,15 @@ function draw(){
       ctx.font='bold 14px Arial, sans-serif'; ctx.fillStyle=T.proCardText;
       ctx.fillText('PRO MODE RUN', W/2, py+160);
     }
-    if (deadTimer>45){
-      ctx.font='16px sans-serif'; ctx.fillStyle=T.replayText;
-      ctx.fillText('Press Space to play again', W/2, py+172);
+        // plain static hint, styled like the other card text
+        ctx.font='bold 16px Arial, sans-serif';
+        ctx.textAlign='center';
+        ctx.lineWidth=3; ctx.lineJoin='round';
+        ctx.strokeStyle=T.hintStroke;
+        ctx.strokeText('Press Space to play again', W/2, py+172);
+        ctx.fillStyle = '#fff';
+        ctx.fillText('Press Space to play again', W/2, py+172);
       if (hint) hint.textContent='Press Space to play again (or click / scroll)';
-    } else if (hint) hint.textContent='';
     drawShareButton();
     ctx.restore();
   } else {
