@@ -79,7 +79,7 @@ The sound on/off preference is stored under `boxySound` (see Persistence above).
 ## 📁 Project Files
 
 ```
-├── index.html            # Standalone, self-contained version (inlined CSS + JS)
+├── index.html            # Thin shell: loads src/style.css + the src/ modules in dependency order
 ├── src/
 │   ├── storage.js        # SafeStorage — localStorage with in-memory fallback
 │   ├── sound.js          # Web Audio module — exposes window.BoxySound (5 sounds)
@@ -111,10 +111,10 @@ The sound on/off preference is stored under `boxySound` (see Persistence above).
 
 The repo ships two equivalent code paths:
 
-1. **`index.html`** — a single file with all JS and CSS inlined, presented as a gaming-portal page: the game sits in a centered arcade frame with live player stats, how-to-play, milestones, theme picker and sound controls in panels around it (the chrome hides itself in the native iOS app). Open it directly in a browser to play. This is what `npm start` opens.
+1. **`index.html`** — a thin shell presented as a gaming-portal page: it loads `src/style.css` and the twelve `src/` modules, and the game sits in a centered arcade frame with live player stats, how-to-play, milestones, theme picker and sound controls in panels around it (the chrome hides itself in the native iOS app). Open it directly in a browser to play. This is what `npm start` opens.
 2. **`src/` modules + `build.mjs`** — the same game split into the modules listed above. Running `npm run build` inlines them into `dist/index.html` in dependency order (`storage` → `sound` → `constants` → `rules` → `themes` → `store` → `world` → `collision` → `render` → `input` → `main` → `portal`), plus OG meta tags and the portal page markup (stats, how-to-play, milestones, theme/sound panels around the centred game), for deployment.
 
-Both paths produce identical gameplay; the split `src/` version is the canonical source for development, and `index.html` must be kept in sync with it.
+Both paths produce identical gameplay; `src/` is the single source of truth — `index.html` is a thin shell that loads `src/style.css` and the twelve `src/` modules in dependency order, and `npm run build` inlines the very same files into `dist/index.html`.
 
 ### `make-og-image.mjs`
 
