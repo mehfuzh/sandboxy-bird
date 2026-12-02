@@ -19,7 +19,8 @@
 <meta name="twitter:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, drifting over a glowing city skyline.">
 <meta name="twitter:image" content="https://mehfuzh.github.io/sandboxy-bird/og-image.png">
 <meta name="twitter:image:alt" content="SandBoxy Bird — a cardboard box bird flapping through pipes">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📦%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23dff3f7%22/%3E%3Crect y=%2270%22 width=%22100%22 height=%2230%22 fill=%22%234a7fa5%22/%3E%3Cpath d=%22M0 62 Q14 60 25 24 Q50 56 75 24 Q86 60 100 62%22 fill=%22none%22 stroke=%22%23e04a1a%22 stroke-width=%224%22/%3E%3Cg stroke=%22%23e04a1a%22 stroke-width=%221.5%22%3E%3Cline x1=%2215%22 y1=%2253%22 x2=%2215%22 y2=%2262%22/%3E%3Cline x1=%2235%22 y1=%2246%22 x2=%2235%22 y2=%2262%22/%3E%3Cline x1=%2245%22 y1=%2251%22 x2=%2245%22 y2=%2262%22/%3E%3Cline x1=%2255%22 y1=%2251%22 x2=%2255%22 y2=%2262%22/%3E%3Cline x1=%2265%22 y1=%2246%22 x2=%2265%22 y2=%2262%22/%3E%3Cline x1=%2285%22 y1=%2253%22 x2=%2285%22 y2=%2262%22/%3E%3C/g%3E%3Crect x=%2222%22 y=%2220%22 width=%226%22 height=%2248%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2272%22 y=%2220%22 width=%226%22 height=%2248%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2219%22 y=%2227%22 width=%2212%22 height=%223%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2269%22 y=%2227%22 width=%2212%22 height=%223%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2219%22 y=%2244%22 width=%2212%22 height=%223%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2269%22 y=%2244%22 width=%2212%22 height=%223%22 fill=%22%23e04a1a%22/%3E%3Crect y=%2262%22 width=%22100%22 height=%225%22 fill=%22%23e04a1a%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/icon-only.png">
 <style>
   html, body { margin:0; padding:0; min-height:100%; background:radial-gradient(circle at 50% 35%, #2b4250 0%, #14202a 75%); font-family:Arial, sans-serif; overscroll-behavior:none; }
   .portal { max-width:1180px; margin:0 auto; padding:22px 16px 40px; display:flex; flex-direction:column; gap:20px; color:#dfe9f0; }
@@ -124,7 +125,7 @@
       </section>
     </aside>
   </div>
-  <footer class="portal-footer">Built with HTML5 Canvas &amp; Web Audio · <a href="https://github.com/mehfuzh/sandboxy-bird" rel="noopener">source on GitHub</a> · Apache-2.0</footer>
+  <footer class="portal-footer">Built with HTML5 Canvas &amp; Web Audio · <a href="https://github.com/mehfuzh/sandboxy-bird" rel="noopener">source on GitHub</a> · Apache-2.0<br>Built using <a href="https://smartloop.ai" rel="noopener">Docent</a> — an all-in-one coding agent that can also run models locally</footer>
 </div>
 <div id="hint"></div>
 <script>
@@ -671,41 +672,58 @@ function rr(x,y,w,h,r){
   ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
   ctx.closePath();
 }
-    // ---- Skyline + hot-air balloons (background landmark) ----
+    // ---- Skyline + Golden Gate bridge (background landmark) ----
     // A catchy night skyline with lit windows scrolling at its own parallax
-    // speed, plus a small fleet of brightly coloured hot-air balloons
-    // drifting and bobbing between the clouds and the pipes.
+    // speed, plus a Golden Gate bridge silhouette in international orange
+    // drifting between the clouds and the pipes.
     let skylineX = 0;
     let decoFrame = 0;
-    const balloons = [
-      { x: 130, y:  90, r: 26, color: '#e74c3c', phase: 0.0 },
-      { x: 340, y: 150, r: 20, color: '#f1c40f', phase: 1.3 },
-      { x: 560, y:  70, r: 32, color: '#3498db', phase: 2.1 },
-      { x: 760, y: 120, r: 22, color: '#9b59b6', phase: 3.4 }
-    ];
     function drawSkyline(){
       skylineX -= 0.18;
       decoFrame++;
       const y = H - GROUND_H - 2;
-      // balloons (slower parallax than the skyline, gentle sine bob)
-      for (const b of balloons){
-        const range = W + 120;
-        const bx = ((b.x + skylineX * 0.6) % range + range) % range - 60;
-        const by = b.y + Math.sin(decoFrame / 30 + b.phase) * 6;
-        ctx.fillStyle = b.color;
-        ctx.beginPath();
-        ctx.moveTo(bx - b.r * 0.62, by + b.r);
-        ctx.quadraticCurveTo(bx, by - b.r * 1.15, bx + b.r * 0.62, by + b.r);
-        ctx.closePath(); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,0.35)';
-        ctx.fillRect(bx - 4, by - b.r * 0.6, 8, b.r * 1.4);
-        ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(bx - 6, by + b.r); ctx.lineTo(bx - 3, by + b.r + 4);
-        ctx.moveTo(bx + 6, by + b.r); ctx.lineTo(bx + 3, by + b.r + 4);
-        ctx.stroke();
-        ctx.fillStyle = '#7a5a3a';
-        ctx.fillRect(bx - 5, by + b.r + 4, 10, 8);
+      // Golden Gate bridge (slower parallax than the skyline)
+      {
+        const span = 900;
+        const x0 = ((skylineX * 0.4) % span + span) % span - span;
+        const deck = y - 150, tw = 150; // deck line, tower height above deck
+        const towerL = 0.28, towerR = 0.72;
+        const cableY = (t) => {
+          if (t < towerL) return deck - tw * Math.sin((t / towerL) * Math.PI / 2);
+          if (t > towerR) return deck - tw * Math.sin(((1 - t) / (1 - towerR)) * Math.PI / 2);
+          return deck - tw * (0.35 + 0.65 * Math.abs(Math.cos((t - towerL) / (towerR - towerL) * Math.PI)));
+        };
+        ctx.strokeStyle = 'rgba(224, 74, 26, 0.6)';
+        ctx.fillStyle = 'rgba(224, 74, 26, 0.6)';
+        for (let s = 0; s < Math.ceil(W / span) + 1; s++){
+          const ox = x0 + s * span;
+          // deck
+          ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.moveTo(ox, deck); ctx.lineTo(ox + span, deck); ctx.stroke();
+          // towers + crossbars
+          for (const tt of [towerL, towerR]){
+            const tx = ox + tt * span;
+            ctx.fillRect(tx - 10, cableY(tt) - 18, 20, deck - cableY(tt) + 18);
+            ctx.fillRect(tx - 16, deck - tw * 0.75, 32, 8);
+            ctx.fillRect(tx - 16, deck - tw * 0.45, 32, 8);
+          }
+          // main cable
+          ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(ox, deck);
+          for (let i = 1; i <= 40; i++){
+            const t = i / 40;
+            ctx.lineTo(ox + t * span, cableY(t));
+          }
+          ctx.stroke();
+          // suspenders
+          ctx.lineWidth = 1.5;
+          for (let t = 0.05; t < 1; t += 0.05){
+            ctx.beginPath();
+            ctx.moveTo(ox + t * span, cableY(t));
+            ctx.lineTo(ox + t * span, deck);
+            ctx.stroke();
+          }
+        }
       }
       // scrolling skyline with lit windows
       const span = 480;

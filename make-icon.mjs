@@ -72,6 +72,60 @@ function createImage(W, H) {
       for (let dx = -er; dx <= er; dx++)
         if (dx * dx + dy * dy <= er * er) blend(ex + dx, ey + dy, 19, 25, 33);
   }
+  // Golden Gate bridge, matching the favicon SVG in index.html:
+  // towers with crossbars, swooping main cable, suspenders,
+  // deck at y=62, blue water from y=70, on the sky gradient (100x100 grid).
+  function bridge() {
+    const s = W / 100; // scale factor from the 100x100 design grid
+    function line(x1, y1, x2, y2, w) {
+      const steps = Math.ceil(Math.hypot(x2 - x1, y2 - y1)) + 1;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+        for (let dy = -w / 2; dy <= w / 2; dy++)
+          for (let dx = -w / 2; dx <= w / 2; dx++)
+            if (dx * dx + dy * dy <= (w / 2) * (w / 2)) blend(x * s + dx, y * s + dy, 224, 74, 26);
+      }
+    }
+    function rect(x, y, w, h) {
+      for (let yy = y * s; yy < (y + h) * s; yy++)
+        for (let xx = x * s; xx < (x + w) * s; xx++) blend(xx, yy, 224, 74, 26);
+    }
+    function tower(x) {
+      const w = 4;
+      rect(x - w / 2, 12, w, 50); // tower leg, top y=12 down to deck y=62
+      rect(x - 5, 20, 10, 2);     // crossbar 1
+      rect(x - 5, 28, 10, 2);     // crossbar 2
+      rect(x - 5, 38, 10, 2);     // crossbar 3
+      rect(x - 5, 50, 10, 2);     // crossbar 4
+    }
+    // main cable: piecewise curve — high at towers (y=14), sagging to y=48 mid-span,
+    // dropping to deck at the outer edges
+    function cableY(t) {
+      // t in 0..1 across the full width; towers at t=0.22 and t=0.78
+      const TL = 0.22, TR = 0.78, top = 14, sag = 48, deck = 62;
+      if (t < TL) return deck + (top - deck) * Math.sin((t / TL) * Math.PI / 2);
+      if (t > TR) return deck + (top - deck) * Math.sin(((1 - t) / (1 - TR)) * Math.PI / 2);
+      return top + (sag - top) * Math.sin((t - TL) / (TR - TL) * Math.PI);
+    }
+    for (let i = 0; i <= 500; i++) {
+      const t = i / 500;
+      const x = 2 + t * 96; // spans x=2..98
+      line(x, cableY(t), x, cableY(t) + 0.001, 1.6);
+    }
+    // suspenders from cable down to deck
+    for (let t = 0.08; t < 1; t += 0.09) {
+      if (Math.abs(t - 0.22) < 0.03 || Math.abs(t - 0.78) < 0.03) continue;
+      line(2 + t * 96, cableY(t), 2 + t * 96, 62, 0.5);
+    }
+    tower(22);
+    tower(78);
+    // deck
+    line(2, 62, 98, 62, 3);
+    // water: blue band from y=70 to bottom
+    for (let y = 70 * s; y < H; y++)
+      for (let x = 0; x < W; x++) blend(x, y, 43, 108, 176);
+  }
   // ---- minimal PNG encoder (8-bit RGB, no alpha: App Store icons must be opaque) ----
   function crc32(buf) {
     if (!crc32.table) {
@@ -113,17 +167,16 @@ function createImage(W, H) {
       chunk("IEND", Buffer.alloc(0)),
     ]);
   }
-  return { blend, fill, sky, ground, box, encode };
+  return { blend, fill, sky, ground, box, bridge, encode };
 }
 
 mkdirSync("assets", { recursive: true });
 
-// App icon: 1024x1024, sky + ground + big box (Apple rounds the corners itself)
+// App icon: 1024x1024, Golden Gate bridge in international orange (Apple rounds the corners itself)
 {
   const img = createImage(1024, 1024);
   img.sky();
-  img.ground(114);
-  img.box(512, 470, 560);
+  img.bridge();
   const png = img.encode();
   writeFileSync("assets/icon-only.png", png);
   console.log("✅ assets/icon-only.png (" + png.length + " bytes)");

@@ -50,7 +50,7 @@ const html = `<!DOCTYPE html>
 <meta name="twitter:description" content="A Flappy Bird clone where the bird is a cardboard box with an Amazon smile, drifting over a glowing city skyline.">
 <meta name="twitter:image" content="${OG_IMAGE}">
 <meta name="twitter:image:alt" content="SandBoxy Bird — a cardboard box bird flapping through pipes">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📦%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23dff3f7%22/%3E%3Crect y=%2270%22 width=%22100%22 height=%2230%22 fill=%22%234a7fa5%22/%3E%3Cpath d=%22M0 62 Q14 60 25 24 Q50 56 75 24 Q86 60 100 62%22 fill=%22none%22 stroke=%22%23e04a1a%22 stroke-width=%224%22/%3E%3Cg stroke=%22%23e04a1a%22 stroke-width=%221.5%22%3E%3Cline x1=%2215%22 y1=%2253%22 x2=%2215%22 y2=%2262%22/%3E%3Cline x1=%2235%22 y1=%2246%22 x2=%2235%22 y2=%2262%22/%3E%3Cline x1=%2245%22 y1=%2251%22 x2=%2245%22 y2=%2262%22/%3E%3Cline x1=%2255%22 y1=%2251%22 x2=%2255%22 y2=%2262%22/%3E%3Cline x1=%2265%22 y1=%2246%22 x2=%2265%22 y2=%2262%22/%3E%3Cline x1=%2285%22 y1=%2253%22 x2=%2285%22 y2=%2262%22/%3E%3C/g%3E%3Crect x=%2222%22 y=%2220%22 width=%226%22 height=%2248%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2272%22 y=%2220%22 width=%226%22 height=%2248%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2219%22 y=%2227%22 width=%2212%22 height=%223%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2269%22 y=%2227%22 width=%2212%22 height=%223%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2219%22 y=%2244%22 width=%2212%22 height=%223%22 fill=%22%23e04a1a%22/%3E%3Crect x=%2269%22 y=%2244%22 width=%2212%22 height=%223%22 fill=%22%23e04a1a%22/%3E%3Crect y=%2262%22 width=%22100%22 height=%225%22 fill=%22%23e04a1a%22/%3E%3C/svg%3E">
 <style>
 ${css}
 </style>
@@ -111,7 +111,7 @@ ${css}
       </section>
     </aside>
   </div>
-  <footer class="portal-footer">Built with HTML5 Canvas &amp; Web Audio · <a href="https://github.com/mehfuzh/sandboxy-bird" rel="noopener">source on GitHub</a> · Apache-2.0</footer>
+    <footer class="portal-footer">Built with HTML5 Canvas &amp; Web Audio · <a href="https://github.com/mehfuzh/sandboxy-bird" rel="noopener">source on GitHub</a> · Apache-2.0<br>Built using <a href="https://smartloop.ai" rel="noopener">Docent</a> — an all-in-one coding agent that can also run models locally</footer>
 </div>
 <div id="hint"></div>
 <script>
