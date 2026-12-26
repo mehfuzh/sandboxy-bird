@@ -1,5 +1,7 @@
 // ---- world state + physics simulation ----
 const Sfx = window.BoxySound;
+const gameStatus = document.getElementById('gameStatus');
+const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let state, box, pipes, score, frames, groundX, clouds, deadTimer, flash, particles = [];
 let best = Store.best;
@@ -10,6 +12,7 @@ let proMode = false;
 let paused = false; // auto-pause on tab/window focus loss (issue #28)
 
 function reset(){
+  if (gameStatus && gameStatus.textContent) gameStatus.textContent='';
   state='start'; box={y:H/2-60, vy:0, rot:0}; pipes=[]; score=0;
   frames=0; deadTimer=0; flash=0; groundX=0; clouds=[]; proMode=false; particles=[]; paused=false;
   for (let i=0;i<5;i++) clouds.push({x:Math.random()*W, y:40+Math.random()*180, s:30+Math.random()*40});
@@ -23,16 +26,30 @@ function spawnPipe(){
 
 // ---- confetti particles (pooled array, no per-frame allocation) ----
 const PARTICLE_POOL = [];
-function spawnParticles(x, y, count, palette){
+function clearEffects(){
+  if (!reducedMotion.matches) return;
+  flash=0;
+  while (particles.length) PARTICLE_POOL.push(particles.pop());
+}
+if (reducedMotion){
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', clearEffects);
+  else reducedMotion.addListener(clearEffects);
+}
+function spawnParticles(count, palette, intensity){
+  const skip = reducedMotion && reducedMotion.matches;
+  if (!skip) flash=intensity;
   for (let i=0; i<count; i++){
+    // Keep the same random sequence for future pipe gaps even if we skip the burst.
     const a = Math.random()*Math.PI*2;
     const v = 1.5 + Math.random()*3.5;
+    const life = 40+Math.random()*30;
+    const color = palette[Math.floor(Math.random()*palette.length)];
+    const size = 3+Math.random()*4;
+    if (skip) continue;
     const p = PARTICLE_POOL.pop() || {};
-    p.x=x; p.y=y;
+    p.x=BOX_X; p.y=box.y;
     p.vx=Math.cos(a)*v; p.vy=Math.sin(a)*v-1.5;
-    p.life=p.maxLife=40+Math.random()*30;
-    p.color=palette[Math.floor(Math.random()*palette.length)];
-    p.size=3+Math.random()*4;
+    p.life=p.maxLife=life; p.color=color; p.size=size;
     particles.push(p);
   }
 }
@@ -106,21 +123,23 @@ function update(){
   if (box.y<24+SAFE_TOP){ box.y=24+SAFE_TOP; box.vy=Math.max(box.vy,0); } // no ceiling death; stay below the island
 
   const spd = PIPE_SPEED + (proMode ? PRO_SPEED_BONUS : 0);
+  let announcement;
   if (pipes.length===0 || pipes[pipes.length-1].x < W-PIPE_SPACING) spawnPipe();
   for (const p of pipes){
     p.x-=spd;
     if (!p.scored && p.x+PIPE_W < BOX_X){
       p.scored=true; score++; Sfx.score();
       const ev = nextScoreState(score);
+      announcement = 'Score: '+score+'.' + (ev.pro ? ' Pro mode!' : ev.milestone ? ' Milestone!' : '');
       // milestone celebrations: confetti burst + fanfare at 10/25/50
       if (ev.milestone){
-        flash=0.3; Sfx.milestone();
-        spawnParticles(BOX_X, box.y, 30, MILESTONE_COLORS);
+        Sfx.milestone();
+        spawnParticles(30, MILESTONE_COLORS, 0.3);
       }
       // pro mode kicks in at PRO_AT: pipes scroll faster + big burst
       if (ev.pro){
-        proMode=true; flash=0.4; Sfx.pro();
-        spawnParticles(BOX_X, box.y, 50, PRO_COLORS);
+        proMode=true; Sfx.pro();
+        spawnParticles(50, PRO_COLORS, 0.4);
       }
     }
   }
@@ -128,4 +147,6 @@ function update(){
   groundX = (groundX-spd)%48;
 
   checkCollisions();
+  // A crash on this tick already announced the final score.
+  if (announcement && state==='play' && gameStatus) gameStatus.textContent=announcement;
 }
