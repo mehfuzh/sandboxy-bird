@@ -10,10 +10,10 @@ import vm from 'node:vm';
 const read = f => readFileSync(new URL('../src/' + f, import.meta.url), 'utf8');
 
 // constants.js needs a canvas element and a window; non-native path only.
-function domStubs() {
+function domStubs(status) {
   return {
     document: {
-      getElementById: () => ({ width: 0, height: 0 }),
+      getElementById: id => id === 'gameStatus' ? status : { width: 0, height: 0 },
       documentElement: { classList: { add() {} } },
     },
     window: {},
@@ -29,12 +29,26 @@ function loadRules() {
 
 // full sim context: storage → sound spy → constants → rules → store →
 // world → collision (same order as build.mjs, minus render/input/main).
-function loadSim() {
+function loadSim(reducedMotion) {
+  const messages = [];
   const ctx = vm.createContext({
-    ...domStubs(),
+    ...domStubs({
+      get textContent() { return messages.at(-1) || ''; },
+      set textContent(value) { messages.push(value); },
+    }),
     console,
     events: [], // records which sounds fired, in order
   });
+  const motion = new EventTarget();
+  motion.matches = reducedMotion;
+  if (reducedMotion !== undefined) ctx.window.matchMedia = query => {
+    assert.equal(query, '(prefers-reduced-motion: reduce)');
+    return motion;
+  };
+  function setMotion(matches) {
+    motion.matches = matches;
+    motion.dispatchEvent(Object.assign(new Event('change'), { matches }));
+  }
   ctx.window.localStorage = {
     getItem() { throw new Error('blocked'); },
     setItem() { throw new Error('blocked'); },
@@ -51,7 +65,7 @@ function loadSim() {
   vm.runInContext(files.map(read).join('\n'), ctx);
   const run = expr => vm.runInContext(expr, ctx);
   run('reset()');
-  return { run, events: ctx.events };
+  return { run, events: ctx.events, messages, setMotion };
 }
 
 // place the sim mid-play with the box parked safely inside a pipe's gap.
@@ -193,6 +207,69 @@ test('non-milestone scores stay quiet: no fanfare, no confetti', () => {
   assert.equal(sim.run('score'), 7);
   assert.equal(sim.events.includes('milestone'), false);
   assert.equal(sim.run('particles.length'), 0);
+});
+
+// ---------- reduced motion and live status (issue #33) ----------
+
+test('reduced motion skips bursts without changing play, pipe gaps or sound events', () => {
+  for (const target of [10, 25, 50]) {
+    const runs = [false, true].map(reduce => {
+      const sim = loadSim(reduce);
+      const { run } = sim;
+      // A skipped random draw would move the next pipe's gap.
+      run('let draws=0; Math.random=()=> ++draws/1000');
+      play(sim, { score: target - 1, pro: target > 25, pipes: pipeAt(59.5) });
+      run('update()');
+      const pro = target === 25;
+      assert.equal(run('particles.length'), reduce ? 0 : (pro ? 80 : 30));
+      assert.equal(run('flash'), reduce ? 0 : (pro ? 0.4 : 0.3));
+      assert.deepEqual(sim.messages, [`Score: ${target}. ${pro ? 'Pro mode' : 'Milestone'}!`]);
+      run('update(); pipes=[]; spawnPipe()');
+      const playState = run('JSON.stringify({ score, proMode, groundX, pipes })');
+      run('particles=[]; flash=0; box.y=H; checkCollisions()');
+      assert.equal(run('particles.length'), reduce ? 0 : 14);
+      assert.equal(run('flash'), reduce ? 0 : 0.7);
+      assert.equal(run('Store.best'), target);
+      return { playState, events: sim.events, messages: sim.messages };
+    });
+    assert.deepEqual(runs[1], runs[0]);
+  }
+});
+
+test('changing motion while paused clears an active burst and only restores future effects', () => {
+  const sim = loadSim(false);
+  play(sim, { score: 24, pipes: pipeAt(59.5) });
+  sim.run('update(); pauseIfPlaying()');
+  assert.equal(sim.run('particles.length'), 80);
+  sim.setMotion(true);
+  assert.equal(sim.run('flash'), 0);
+  assert.equal(sim.run('particles.length'), 0);
+  assert.equal(sim.run('paused && proMode'), true);
+  sim.setMotion(false);
+  assert.equal(sim.run('particles.length'), 0);
+  sim.run('paused=false; die()');
+  assert.equal(sim.run('flash'), 0.7);
+  assert.equal(sim.run('particles.length'), 14);
+});
+
+test('live status changes once per pass and once on death, even at the PRO milestone', () => {
+  const sim = loadSim(true);
+  play(sim, { score: 24, pipes: pipeAt(59.5) });
+  sim.run('update(); update(); pauseIfPlaying(); update(); paused=false');
+  assert.deepEqual(sim.messages, ['Score: 25. Pro mode!']);
+  sim.run('die(); die(); for (let i=0; i<120; i++) update()');
+  assert.deepEqual(sim.messages, ['Score: 25. Pro mode!', 'Game over. Score: 25.']);
+  sim.run('reset()');
+  assert.equal(sim.messages.at(-1), '');
+  sim.run(`state='play'; pipes=${pipeAt(59.5)}; update(); update()`);
+  assert.deepEqual(sim.messages.slice(2), ['', 'Score: 1.']);
+});
+
+test('a pass and a crash on the same tick announce just the final score', () => {
+  const sim = loadSim(false);
+  play(sim, { score: 9, pipes: pipeAt(59.5), y: 550 });
+  sim.run('update()');
+  assert.deepEqual(sim.messages, ['Game over. Score: 10.']);
 });
 
 // ---------- PRO MODE at 25 ----------

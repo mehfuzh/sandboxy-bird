@@ -81,7 +81,11 @@ ${css}
       </section>
     </aside>
     <main class="stage-col">
-      <canvas id="game" width="480" height="640"></canvas>
+      <canvas id="game" width="480" height="640" role="img"
+              aria-label="SandBoxy Bird. Press Escape on the menu to start, then Space to flap through the pipe gaps.">
+        SandBoxy Bird requires canvas support. Choose New Game, then click, tap or press Space to flap through the pipe gaps.
+      </canvas>
+      <div id="gameStatus" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="stage-hint">Click / tap or press Space to flap · Escape returns to the menu</div>
     </main>
     <aside class="panel-col">
